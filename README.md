@@ -23,7 +23,9 @@ Podés guardar las variables localmente en `.env.local` (ese archivo está exclu
 
 ## Desplegar en Vercel
 
-Importá el repositorio en Vercel, agregá las integraciones de Neon y Vercel Blob al proyecto y desplegá. Ejecutá `db/schema.sql` una sola vez en la base de datos asociada antes de usar el inventario. La integración de Neon proporciona `DATABASE_URL`; Vercel Blob proporciona `BLOB_READ_WRITE_TOKEN`.
+Importá el repositorio en Vercel, agregá las integraciones de Neon y Vercel Blob al proyecto y desplegá. [`vercel.json`](./vercel.json) configura explícitamente el framework Next.js, el comando de compilación y el directorio `.next` para evitar que Vercel trate la aplicación como un sitio estático y busque `public/`.
+
+Si el proyecto ya existe en Vercel, en **Settings → Build and Deployment** seleccioná **Next.js** como Framework Preset y eliminá cualquier anulación del Output Directory que diga `public` (o establecela en `.next`). Después volvé a desplegar. Ejecutá `db/schema.sql` una sola vez en la base de datos asociada antes de usar el inventario. La integración de Neon proporciona `DATABASE_URL`; Vercel Blob proporciona `BLOB_READ_WRITE_TOKEN`.
 
 Las imágenes aceptadas son JPG, PNG y WebP, con un tamaño máximo de 5 MB. Se guardan en Vercel Blob y en PostgreSQL se almacena su URL.
 
